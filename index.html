@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
+            /* Palette & Atmospheric Themes */
             --bg-primary: #0b0914;
             --bg-secondary: #16122d;
             --bg-tertiary: #1f1938;
@@ -513,7 +514,8 @@
         .page-media-box img, .page-media-box video {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: contain; /* Prevents rotation/stretching issues */
+            background-color: #000;
         }
 
         .page-meta {
@@ -590,27 +592,42 @@
             position: relative;
             width: 100%;
             max-width: 720px;
-            height: 300px;
+            height: 320px;
             margin: 24px auto;
             background: var(--bg-secondary);
             border: 1px solid var(--border-subtle);
             border-radius: 24px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            padding-bottom: 28px;
+            overflow: hidden; /* Keeps animated elements inside */
+            position: relative;
         }
 
-        .penguin-svg-wrapper {
-            width: 85px;
+        /* Animated Penguin in Pink Sweater */
+        .penguin-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            width: 90px;
+            height: 140px;
+            animation: walkInCircle 8s infinite linear;
+            transform-origin: center bottom;
+        }
+
+        @keyframes walkInCircle {
+            0% { transform: translate(-120px, 0) scaleX(1); }
+            25% { transform: translate(0, -20px) scaleX(1); }
+            50% { transform: translate(120px, 0) scaleX(1); }
+            50.1% { transform: translate(120px, 0) scaleX(-1); }
+            75% { transform: translate(0, 20px) scaleX(-1); }
+            100% { transform: translate(-120px, 0) scaleX(-1); }
+        }
+
+        /* Child standing near the right */
+        .child-container {
+            position: absolute;
+            bottom: 30px;
+            right: 25%;
+            width: 80px;
             height: 130px;
-            animation: penguinWaddle 5s infinite ease-in-out;
-        }
-        .penguin-svg-wrapper:nth-child(2) { animation-delay: 1.5s; }
-
-        @keyframes penguinWaddle {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-8px) rotate(2deg); }
         }
 
         .penguin-story {
@@ -853,26 +870,41 @@
         </div>
 
         <div class="penguin-diorama">
-            <div class="penguin-svg-wrapper">
+            <!-- Animated Penguin in Pink Sweater -->
+            <div class="penguin-container">
                 <svg viewBox="0 0 100 140" fill="none">
+                    <!-- Penguin body -->
                     <path d="M50 15C33 15 20 28 20 65V125H80V65C80 28 67 15 50 15Z" fill="#18181b"/>
-                    <ellipse cx="50" cy="50" rx="22" ry="16" fill="#fff"/>
+                    <!-- Sweater (Pink) -->
+                    <path d="M28 65H72V115H28V65Z" fill="#ffb4c8"/>
+                    <!-- Belly -->
+                    <ellipse cx="50" cy="55" rx="22" ry="16" fill="#fff"/>
+                    <!-- Face -->
                     <circle cx="43" cy="48" r="3" fill="#18181b"/>
                     <circle cx="57" cy="48" r="3" fill="#18181b"/>
                     <polygon points="46,55 54,55 50,62" fill="#fb923c"/>
-                    <ellipse cx="40" cy="115" rx="10" ry="6" fill="#fb923c"/>
-                    <ellipse cx="60" cy="115" rx="10" ry="6" fill="#fb923c"/>
+                    <!-- Feet -->
+                    <ellipse cx="40" cy="125" rx="10" ry="6" fill="#fb923c"/>
+                    <ellipse cx="60" cy="125" rx="10" ry="6" fill="#fb923c"/>
                 </svg>
             </div>
-            <div class="penguin-svg-wrapper">
+
+            <!-- Standing Child -->
+            <div class="child-container">
                 <svg viewBox="0 0 100 140" fill="none">
-                    <path d="M50 15C33 15 20 28 20 65V125H80V65C80 28 67 15 50 15Z" fill="#18181b"/>
-                    <ellipse cx="50" cy="50" rx="22" ry="16" fill="#fff"/>
-                    <circle cx="43" cy="48" r="3" fill="#18181b"/>
-                    <circle cx="57" cy="48" r="3" fill="#18181b"/>
-                    <polygon points="46,55 54,55 50,62" fill="#fb923c"/>
-                    <ellipse cx="40" cy="115" rx="10" ry="6" fill="#fb923c"/>
-                    <ellipse cx="60" cy="115" rx="10" ry="6" fill="#fb923c"/>
+                    <!-- Head -->
+                    <circle cx="50" cy="30" r="15" fill="#ffd1b3"/>
+                    <!-- Hair -->
+                    <path d="M35 30C35 15 65 15 65 30C65 20 35 20 35 30Z" fill="#8c5830"/>
+                    <!-- Body/Clothes -->
+                    <path d="M30 45H70L75 110H25L30 45Z" fill="#6ba4ff"/>
+                    <!-- Face -->
+                    <circle cx="45" cy="28" r="2" fill="#332211"/>
+                    <circle cx="55" cy="28" r="2" fill="#332211"/>
+                    <path d="M48 35Q50 38 52 35" stroke="#332211" stroke-width="1.5"/>
+                    <!-- Legs -->
+                    <rect x="40" y="110" width="8" height="20" fill="#ffd1b3"/>
+                    <rect x="52" y="110" width="8" height="20" fill="#ffd1b3"/>
                 </svg>
             </div>
         </div>
@@ -1023,12 +1055,9 @@
                 page.className = 'book-page';
                 page.dataset.index = index;
 
-                const mediaHtml = item.type === 'video'
-                    ? `<video src="${item.url}" controls playsinline webkit-playsinline muted loop preload="metadata"></video>`
-                    : `<img src="${item.url}" alt="${item.caption}" loading="lazy">`;
-
+                // Create empty media container initially
                 page.innerHTML = `
-                    <div class="page-media-box">${mediaHtml}</div>
+                    <div class="page-media-box" data-media-index="${index}"></div>
                     <div class="page-meta">
                         <h3 class="page-caption">${item.caption}</h3>
                         <span class="page-sub">${item.sub}</span>
@@ -1039,27 +1068,57 @@
             updateBookView();
         }
 
+        function loadMediaForPage(pageIndex) {
+            const pageEl = document.querySelector(`.book-page[data-index="${pageIndex}"]`);
+            if (!pageEl) return;
+
+            const mediaBox = pageEl.querySelector('.page-media-box');
+            if (mediaBox.querySelector('video, img')) return; // Already loaded
+
+            const item = allMemories[pageIndex];
+            if (item.type === 'video') {
+                mediaBox.innerHTML = `<video src="${item.url}" controls playsinline webkit-playsinline muted loop preload="metadata"></video>`;
+                const video = mediaBox.querySelector('video');
+                if (video && pageIndex === currentPage) {
+                    video.play().catch(() => {});
+                }
+            } else {
+                mediaBox.innerHTML = `<img src="${item.url}" alt="${item.caption}" loading="lazy">`;
+            }
+        }
+
+        function unloadMediaForPage(pageIndex) {
+            const pageEl = document.querySelector(`.book-page[data-index="${pageIndex}"]`);
+            if (!pageEl) return;
+
+            const mediaBox = pageEl.querySelector('.page-media-box');
+            const video = mediaBox.querySelector('video');
+            if (video) {
+                video.pause();
+                video.src = '';
+                video.load();
+            }
+            mediaBox.innerHTML = ''; 
+        }
+
         function updateBookView() {
             const pages = document.querySelectorAll('.book-page');
             pages.forEach((page, index) => {
                 page.classList.remove('flipped', 'active-page', 'next-page');
-                const video = page.querySelector('video');
 
                 if (index < currentPage) {
                     page.classList.add('flipped');
-                    if (video) video.pause();
+                    unloadMediaForPage(index);
                 } else if (index === currentPage) {
                     page.classList.add('active-page');
-                    if (video) {
-                        video.play().catch(() => {});
-                    }
+                    loadMediaForPage(index);
                 } else if (index === currentPage + 1) {
                     page.classList.add('next-page');
-                    if (video) video.pause();
+                    loadMediaForPage(index); // Preload next
                 } else {
                     page.style.opacity = '0';
                     page.style.zIndex = '1';
-                    if (video) video.pause();
+                    unloadMediaForPage(index);
                 }
             });
 
@@ -1119,6 +1178,7 @@
                 }).catch(() => {});
             } else {
                 audio.pause();
+                isPlaying = false;
                 audioIconPlay.style.display = 'block';
                 audioIconPause.style.display = 'none';
             }
