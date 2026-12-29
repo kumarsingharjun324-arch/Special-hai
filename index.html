@@ -423,11 +423,17 @@
 
         /* Time Capsule */
         .capsule-jar-area { text-align: center; margin: 16px 0 32px; }
-        .capsule-jar-icon { font-size: 5rem; cursor: pointer; display: inline-block; }
+        .capsule-jar-icon {
+            font-size: 5rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.25s var(--ease-spring);
+        }
+        .capsule-jar-icon.pop { transform: scale(1.18) rotate(-8deg); }
         .capsule-messages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; width: 100%; }
         .capsule-card { padding: 28px; border-radius: 20px; }
         .capsule-card h4 { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-primary); margin-bottom: 10px; }
-        .capsule-card p { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.5; }
+        .capsule-card p { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.55; }
 
         /* Finale */
         #finale { text-align: center; }
@@ -579,12 +585,24 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
             <h2>A Little Time Capsule</h2>
             <p>Four fragments of us preserved across this year.</p>
         </div>
-        <div class="capsule-jar-area"><div class="capsule-jar-icon" title="Tap the jar">🫙</div></div>
+        <div class="capsule-jar-area"><div class="capsule-jar-icon" id="capsule-jar-btn" title="Tap the jar">🫙</div></div>
         <div class="capsule-messages-grid">
-            <div class="capsule-card glass-card"><h4>01 / Unforgettable</h4><p>That evening where we didn't check our phones once—just endless conversations and December air.</p></div>
-            <div class="capsule-card glass-card"><h4>02 / What I Adore</h4><p>The quiet grace you carry, and how your laugh always makes the noise around us fade away.</p></div>
-            <div class="capsule-card glass-card"><h4>03 / Made Me Smile</h4><p>Every time you look at something with complete wonder, reminding me to pay attention to the little things.</p></div>
-            <div class="capsule-card glass-card"><h4>04 / Wish For Us</h4><p>More patience, more kindness, and more mornings where we wake up knowing we're exactly where we belong.</p></div>
+            <div class="capsule-card glass-card">
+                <h4>01 / Unforgettable</h4>
+                <p>I enjoyed your hostel life more than yours 😁💕kyuki isme mujhe bahut kuchh aapke liye karne ka mauka milaa🤌🏻🌸</p>
+            </div>
+            <div class="capsule-card glass-card">
+                <h4>02 / What I Adore (Everything)</h4>
+                <p>Your cuteness aur wo bachpana jab mai bar bara mana karu ki ice cream nhi khana aur aap : bas ek bar last☺️ bachha jaisaa aur aapka ye jabardast saath, aur bina kuch kahe bhi meri har chhoti-badi baat ko itni aasani se samajh lena.</p>
+            </div>
+            <div class="capsule-card glass-card">
+                <h4>03 / Made Me Smile</h4>
+                <p>That video jo aapne hostel ke last day banaya thaa 🫠🫠🫠🫠</p>
+            </div>
+            <div class="capsule-card glass-card">
+                <h4>04 / Wish For Us</h4>
+                <p>Yeh jo bond hai ismein hamesha itni hi sacchai aur sukoon bana rahe chahe kuchh bhi ho jaye</p>
+            </div>
         </div>
     </section>
 
@@ -733,9 +751,7 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
                     if (video) video.pause();
                 } else if (index === currentPage) {
                     page.classList.add('active-page');
-                    if (video) {
-                        video.play().catch(() => {});
-                    }
+                    if (video) video.play().catch(() => {});
                 } else if (index === currentPage + 1) {
                     page.classList.add('next-page');
                     if (video) video.pause();
@@ -832,6 +848,14 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
             }
             requestAnimationFrame(animateFireworks);
         }
+
+        const jarBtn = document.getElementById('capsule-jar-btn');
+        jarBtn?.addEventListener('click', () => {
+            jarBtn.classList.add('pop');
+            const rect = jarBtn.getBoundingClientRect();
+            burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            setTimeout(() => jarBtn.classList.remove('pop'), 260);
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             buildBook(); animateStars(); animateFireworks();
