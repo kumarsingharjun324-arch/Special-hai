@@ -10,21 +10,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Palette & Atmospheric Themes */
             --bg-primary: #0b0914;
             --bg-secondary: #16122d;
             --bg-tertiary: #1f1938;
-            --bg-overlay: rgba(18, 14, 38, 0.75);
-            
             --text-primary: #fff7ed;
             --text-secondary: #d8cbeb;
             --text-muted: #9e93bf;
-            
             --accent-primary: #d4affa;
             --accent-glow: #e0d0ff;
             --accent-secondary: #7b61ff;
-            --accent-warm: #ffcbd1;
-            
             --border-subtle: rgba(212, 175, 250, 0.15);
             --border-glow: rgba(224, 208, 255, 0.35);
             --glass-bg: rgba(255, 255, 255, 0.03);
@@ -47,8 +41,6 @@
             --text-secondary: #e6dfdf;
             --text-muted: #b0a8ba;
             --accent-primary: #ffc4cb;
-            --accent-glow: #ffccd8;
-            --accent-secondary: #ff6b81;
             --border-subtle: rgba(255, 196, 203, 0.18);
         }
 
@@ -71,7 +63,6 @@
             position: relative;
         }
 
-        /* SVG Noise Texture Overlay */
         .svg-noise {
             position: fixed;
             top: 0;
@@ -84,7 +75,6 @@
             mix-blend-mode: overlay;
         }
 
-        /* Canvas Particle Backdrops */
         canvas#bg-canvas, canvas#fireworks-canvas {
             position: fixed;
             top: 0;
@@ -96,7 +86,6 @@
         canvas#bg-canvas { z-index: 0; }
         canvas#fireworks-canvas { z-index: 8; }
 
-        /* Section Layout */
         .section {
             position: relative;
             z-index: 5;
@@ -118,8 +107,7 @@
             transform: translateY(0);
         }
 
-        /* Typography */
-        h1, h2 {
+        h1, h2, h3 {
             font-family: var(--font-display);
             font-weight: 600;
             line-height: 1.1;
@@ -169,7 +157,6 @@
             line-height: 1.6;
         }
 
-        /* Ambient Orbs */
         .ambient-orb {
             position: fixed;
             width: 320px;
@@ -185,7 +172,6 @@
         .orb-1 { top: 10%; right: 10%; background: radial-gradient(circle, rgba(123, 97, 255, 0.4), transparent); }
         .orb-2 { bottom: 10%; left: 10%; background: radial-gradient(circle, rgba(212, 175, 250, 0.3), transparent); }
 
-        /* Glass Surface */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(20px) saturate(180%);
@@ -195,7 +181,6 @@
             box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
         }
 
-        /* Chapter Navigation Pill Bar */
         .chapter-nav {
             position: fixed;
             bottom: 20px;
@@ -213,7 +198,6 @@
             border-radius: 999px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             max-width: 95vw;
-            overflow-x: auto;
         }
 
         .chapter-nav button {
@@ -227,7 +211,6 @@
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.3s var(--ease-spring);
-            white-space: nowrap;
         }
 
         .chapter-nav button.active, .chapter-nav button:hover {
@@ -235,7 +218,6 @@
             background: rgba(212, 175, 250, 0.2);
         }
 
-        /* Floating Controls */
         .floating-controls {
             position: fixed;
             top: 20px;
@@ -259,7 +241,6 @@
             justify-content: center;
             cursor: pointer;
             transition: all 0.3s var(--ease-spring);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
 
         .icon-btn:hover {
@@ -268,7 +249,6 @@
             transform: scale(1.05);
         }
 
-        /* Loading Screen */
         #loading-screen {
             position: fixed;
             top: 0;
@@ -281,7 +261,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         .loading-logo {
@@ -304,19 +283,8 @@
             height: 100%;
             background: var(--accent-primary);
             border-radius: 999px;
-            transition: width 0.3s ease;
         }
 
-        .loading-text {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 14px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        /* BUTTON PRIMARY */
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -330,26 +298,13 @@
             font-weight: 500;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.35s var(--ease-spring);
             text-decoration: none;
             backdrop-filter: blur(12px);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 15px 35px -5px rgba(212, 175, 250, 0.35);
-            border-color: #e0d0ff;
-        }
+        #hero { text-align: center; }
 
-        /* SECTION 1: HERO */
-        #hero {
-            text-align: center;
-        }
-
-        .hero-title-group {
-            max-width: 720px;
-            margin-bottom: 48px;
-        }
+        .hero-title-group { max-width: 720px; margin-bottom: 48px; }
 
         .hero-greeting {
             font-family: var(--font-handwriting);
@@ -369,12 +324,7 @@
             margin-bottom: 16px;
         }
 
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            font-weight: 300;
-            line-height: 1.6;
-        }
+        .hero-subtitle { font-size: 1.1rem; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
 
         .envelope-container {
             position: relative;
@@ -395,38 +345,10 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            transition: transform 0.3s ease;
         }
 
-        .envelope-container:hover .envelope-body {
-            transform: translateY(-6px);
-            border-color: var(--border-glow);
-        }
-
-        .envelope-icon {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            animation: envelopePulse 3s infinite ease-in-out;
-        }
-
-        @keyframes envelopePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
-
-        .envelope-cta {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent-primary);
-        }
-
-        /* SECTION 2: 3D E-BOOK SCRAPBOOK */
-        #scrapbook {
-            width: 100%;
-        }
+        /* 3D Book Layout */
+        #scrapbook { width: 100%; }
 
         .book-wrapper {
             width: 100%;
@@ -434,7 +356,6 @@
             margin: 0 auto;
             perspective: 1800px;
             user-select: none;
-            touch-action: pan-y;
         }
 
         .book-scene {
@@ -443,22 +364,8 @@
             height: 500px;
             transform-style: preserve-3d;
             border-radius: 16px 24px 24px 16px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), -8px 0 20px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
             background: #141026;
-        }
-
-        /* Spine effect on left side */
-        .book-scene::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 18px;
-            background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,255,255,0.08), rgba(0,0,0,0.25));
-            border-radius: 16px 0 0 16px;
-            z-index: 50;
-            pointer-events: none;
         }
 
         .book-page {
@@ -467,126 +374,47 @@
             width: 100%;
             height: 100%;
             transform-origin: left center;
-            transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+            transition: transform 0.75s ease;
             backface-visibility: hidden;
             border-radius: 12px 22px 22px 12px;
-            background: linear-gradient(145deg, #1b1633 0%, #120e24 100%);
-            border: 1px solid var(--border-subtle);
-            padding: 20px 20px 20px 28px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: inset 12px 0 24px rgba(0,0,0,0.35);
-            overflow: hidden;
         }
 
-        .book-page.flipped {
-            transform: rotateY(-165deg);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .book-page.active-page {
-            transform: rotateY(0deg);
-            opacity: 1;
-            z-index: 20;
-        }
-
-        .book-page.next-page {
-            transform: rotateY(0deg);
-            opacity: 1;
-            z-index: 10;
-        }
+        .book-page.hidden { display: none; opacity: 0; pointer-events: none; }
 
         .page-media-box {
             width: 100%;
             height: 360px;
             border-radius: 14px;
             overflow: hidden;
-            background: #08060f;
+            background: #000;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .page-media-box img, .page-media-box video {
+        /* STRICT AUTO-PLAY NO CONTROLS STYLE */
+        .page-media-box video {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Prevents rotation/stretching issues */
-            background-color: #000;
+            object-fit: cover;
+            pointer-events: none;
         }
 
-        .page-meta {
-            text-align: center;
-            padding-top: 12px;
+        .page-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
-        .page-caption {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
+        .book-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+        .book-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border-subtle); color: #fff; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
 
-        .page-sub {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--accent-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .book-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 20px;
-            gap: 12px;
-        }
-
-        .book-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .book-btn:hover:not(:disabled) {
-            background: rgba(212, 175, 250, 0.2);
-            border-color: var(--border-glow);
-        }
-
-        .book-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        .book-counter {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        .swipe-hint {
-            text-align: center;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            margin-top: 10px;
-            letter-spacing: 0.08em;
-        }
-
-        /* SECTION 3: PENGUIN CORNER */
-        #penguins {
-            text-align: center;
-        }
+        /* PENGUIN DIORAMA */
+        #penguins { text-align: center; }
 
         .penguin-diorama {
             position: relative;
@@ -597,293 +425,88 @@
             background: var(--bg-secondary);
             border: 1px solid var(--border-subtle);
             border-radius: 24px;
-            overflow: hidden; /* Keeps animated elements inside */
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
             position: relative;
         }
 
-        /* Animated Penguin in Pink Sweater */
         .penguin-container {
             position: absolute;
             bottom: 30px;
-            left: 50%;
-            width: 90px;
-            height: 140px;
-            animation: walkInCircle 8s infinite linear;
+            width: 80px;
+            height: 120px;
+            animation: walkAround 8s infinite linear;
             transform-origin: center bottom;
         }
 
-        @keyframes walkInCircle {
-            0% { transform: translate(-120px, 0) scaleX(1); }
-            25% { transform: translate(0, -20px) scaleX(1); }
-            50% { transform: translate(120px, 0) scaleX(1); }
-            50.1% { transform: translate(120px, 0) scaleX(-1); }
-            75% { transform: translate(0, 20px) scaleX(-1); }
-            100% { transform: translate(-120px, 0) scaleX(-1); }
+        @keyframes walkAround {
+            0% { transform: translateX(-120px) scaleX(1); }
+            45% { transform: translateX(120px) scaleX(1); }
+            50% { transform: translateX(120px) scaleX(-1); }
+            95% { transform: translateX(-120px) scaleX(-1); }
+            100% { transform: translateX(-120px) scaleX(1); }
         }
 
-        /* Child standing near the right */
         .child-container {
             position: absolute;
             bottom: 30px;
             right: 25%;
-            width: 80px;
-            height: 130px;
-        }
-
-        .penguin-story {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 28px;
-        }
-
-        .penguin-quote {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.3rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-            border-left: 3px solid var(--accent-primary);
-            padding-left: 16px;
-            text-align: left;
-        }
-
-        .penguin-memory-box {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-            text-align: left;
-        }
-
-        /* SECTION 4: LETTER */
-        .letter-envelope {
-            width: 100%;
-            max-width: 660px;
-            background: #fffdf9;
-            color: #1c1917;
-            padding: 48px 40px;
-            border-radius: 12px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            position: relative;
-            text-align: left;
-            margin: 0 auto;
-        }
-
-        .letter-envelope::before {
-            content: "✦";
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            color: #9f7aea;
-            font-size: 1.4rem;
-        }
-
-        .letter-content {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            line-height: 1.8;
-            color: #26211e;
-        }
-
-        .letter-signoff {
-            font-family: var(--font-handwriting);
-            font-size: 2rem;
-            color: #57534e;
-            margin-top: 36px;
-            text-align: right;
-        }
-
-        /* SECTION 5: TIME CAPSULE */
-        .capsule-jar-area {
-            text-align: center;
-            margin: 24px 0 36px;
-        }
-
-        .capsule-jar-icon {
-            font-size: 5rem;
-            cursor: pointer;
-            display: inline-block;
-            animation: jarFloat 6s infinite ease-in-out;
-        }
-
-        @keyframes jarFloat {
-            0%, 100% { transform: translateY(0) rotate(-1deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
-        }
-
-        .capsule-messages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            width: 100%;
-        }
-
-        .capsule-card {
-            padding: 28px;
-            border-radius: 20px;
-        }
-
-        .capsule-card h4 {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--accent-primary);
-            margin-bottom: 10px;
-        }
-
-        .capsule-card p {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            color: var(--text-primary);
-            line-height: 1.5;
-        }
-
-        /* SECTION 6: FINALE */
-        #finale {
-            text-align: center;
-        }
-
-        .finale-hero-image {
-            width: 260px;
-            height: 350px;
-            border-radius: 20px;
-            object-fit: cover;
-            border: 1px solid var(--border-glow);
-            box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
-            margin: 0 auto 36px;
-            display: block;
-        }
-
-        .finale-greetings h2 {
-            font-size: clamp(2.2rem, 7vw, 4.2rem);
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #ffffff 0%, #d8cbeb 50%, #b3a0df 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .finale-subtitle {
-            font-family: var(--font-handwriting);
-            font-size: 2.1rem;
-            color: var(--accent-primary);
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        @media (max-width: 600px) {
-            .book-scene { height: 440px; }
-            .page-media-box { height: 310px; }
-            .letter-envelope { padding: 32px 24px; }
-            .letter-content { font-size: 1.1rem; }
+            width: 70px;
+            height: 110px;
         }
     </style>
 </head>
 <body>
-    <div class="svg-noise">
-        <svg xmlns='http://www.w3.org/2000/svg'>
-            <filter id='noiseFilter'>
-                <feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/>
-            </filter>
-            <rect width='100%' height='100%' filter='url(#noiseFilter)'/>
-        </svg>
-    </div>
-
+    <div class="svg-noise"></div>
     <canvas id="bg-canvas"></canvas>
     <canvas id="fireworks-canvas"></canvas>
 
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
 
-    <!-- Floating Controls -->
     <div class="floating-controls">
-        <button class="icon-btn" id="audio-toggle-btn" aria-label="Toggle Music" title="Toggle Music">
-            <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
-                <rect x="6" y="4" width="4" height="16"></rect>
-                <rect x="14" y="4" width="4" height="16"></rect>
-            </svg>
-        </button>
-
-        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <button class="icon-btn" id="audio-toggle-btn">🎵</button>
+        <button class="icon-btn" id="theme-toggle-btn">☀️</button>
     </div>
 
-    <!-- Loading Screen -->
-    <section id="loading-screen">
-        <div class="loading-logo">A Little Universe Called Us</div>
-        <div class="loading-bar-track">
-            <div class="loading-bar-fill" id="loading-fill"></div>
-        </div>
-        <div class="loading-text" id="loading-label">Gathering the stars...</div>
-    </section>
-
-    <!-- SECTION 1: HERO -->
+    <!-- Hero -->
     <section id="hero" class="section visible">
         <div class="hero-title-group">
             <span class="hero-greeting">Hey, Shreya!</span>
             <h1 class="hero-title">I made a little something for you.</h1>
-            <p class="hero-subtitle">Step into a quiet corner of the universe designed entirely around our moments.</p>
         </div>
-
         <div class="envelope-container" id="open-envelope-btn">
-            <div class="envelope-body">
-                <span class="envelope-icon">✉️</span>
-                <span class="envelope-cta">Open your surprise &rarr;</span>
-            </div>
+            <div class="envelope-body">✉️</div>
         </div>
     </section>
 
-    <!-- SECTION 2: 3D E-BOOK SCRAPBOOK -->
+    <!-- 3D Book Scrapbook -->
     <section id="scrapbook" class="section">
-        <div class="section-header">
-            <span class="section-tag">Archive 01</span>
-            <h2>Our Memory Book</h2>
-            <p>Swipe left/right or tap Next to turn the pages.</p>
-        </div>
-
-        <div class="book-wrapper" id="book-touch-area">
-            <div class="book-scene" id="book-scene">
-                <!-- 3D pages populated by JS -->
-            </div>
-
+        <div class="book-wrapper">
+            <div class="book-scene" id="book-scene"></div>
             <div class="book-controls">
-                <button class="book-btn" id="prev-page-btn">&larr; Prev Page</button>
-                <span class="book-counter" id="book-counter">1 / 1</span>
-                <button class="book-btn" id="next-page-btn">Next Page &rarr;</button>
+                <button class="book-btn" id="prev-btn">&larr; Prev</button>
+                <span id="book-counter">1 / 1</span>
+                <button class="book-btn" id="next-btn">Next &rarr;</button>
             </div>
-            <p class="swipe-hint">✦ Tip: Swipe left or right on the book to flip ✦</p>
         </div>
     </section>
 
-    <!-- SECTION 3: PENGUIN CORNER -->
+    <!-- Penguin Corner -->
     <section id="penguins" class="section">
-        <div class="section-header">
-            <span class="section-tag">Archive 02</span>
-            <h2>The Penguin Corner</h2>
-            <p>Because some chapters in our story don't need words—just a little warmth.</p>
-        </div>
-
+        <h2>The Penguin Corner</h2>
         <div class="penguin-diorama">
             <!-- Animated Penguin in Pink Sweater -->
             <div class="penguin-container">
                 <svg viewBox="0 0 100 140" fill="none">
-                    <!-- Penguin body -->
                     <path d="M50 15C33 15 20 28 20 65V125H80V65C80 28 67 15 50 15Z" fill="#18181b"/>
-                    <!-- Sweater (Pink) -->
                     <path d="M28 65H72V115H28V65Z" fill="#ffb4c8"/>
-                    <!-- Belly -->
                     <ellipse cx="50" cy="55" rx="22" ry="16" fill="#fff"/>
-                    <!-- Face -->
                     <circle cx="43" cy="48" r="3" fill="#18181b"/>
                     <circle cx="57" cy="48" r="3" fill="#18181b"/>
                     <polygon points="46,55 54,55 50,62" fill="#fb923c"/>
-                    <!-- Feet -->
                     <ellipse cx="40" cy="125" rx="10" ry="6" fill="#fb923c"/>
                     <ellipse cx="60" cy="125" rx="10" ry="6" fill="#fb923c"/>
                 </svg>
@@ -892,416 +515,72 @@
             <!-- Standing Child -->
             <div class="child-container">
                 <svg viewBox="0 0 100 140" fill="none">
-                    <!-- Head -->
                     <circle cx="50" cy="30" r="15" fill="#ffd1b3"/>
-                    <!-- Hair -->
                     <path d="M35 30C35 15 65 15 65 30C65 20 35 20 35 30Z" fill="#8c5830"/>
-                    <!-- Body/Clothes -->
                     <path d="M30 45H70L75 110H25L30 45Z" fill="#6ba4ff"/>
-                    <!-- Face -->
-                    <circle cx="45" cy="28" r="2" fill="#332211"/>
-                    <circle cx="55" cy="28" r="2" fill="#332211"/>
-                    <path d="M48 35Q50 38 52 35" stroke="#332211" stroke-width="1.5"/>
-                    <!-- Legs -->
-                    <rect x="40" y="110" width="8" height="20" fill="#ffd1b3"/>
-                    <rect x="52" y="110" width="8" height="20" fill="#ffd1b3"/>
                 </svg>
             </div>
         </div>
-
-        <div class="penguin-story glass-card">
-            <blockquote class="penguin-quote">
-                &ldquo;Some people become special. <br>
-                Some memories become permanent. <br>
-                And some penguins become a whole different story.&rdquo;
-            </blockquote>
-            <p class="penguin-memory-box">
-                That night felt like stepping into an old Polaroid—quiet streets, freezing air, and sudden clarity. You weren't just someone I liked; you were the person who turned every ordinary route into somewhere I wanted to stay.
-            </p>
-        </div>
     </section>
 
-    <!-- SECTION 4: LETTER -->
-    <section id="letter" class="section">
-        <div class="section-header">
-            <span class="section-tag">Archive 03</span>
-            <h2>Something I wanted to tell you…</h2>
-            <p>An honest page from my thoughts to yours.</p>
-        </div>
-
-        <div class="letter-envelope">
-            <div class="letter-content">
-                Shreya,<br><br>
-                If I tried to put every memory into chronological order, I’d miss the point of why any of it matters. What sticks isn't just the highlight reel—it’s the quiet pauses, the way even a crowded room feels still when we talk, and how easily my days became anchored to yours.<br><br>
-                Thank you for being my favorite rhythm. Let’s keep building this universe, one quiet moment at a time.<br>
-                <div class="letter-signoff">Forever yours</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: TIME CAPSULE -->
-    <section id="capsule" class="section">
-        <div class="section-header">
-            <span class="section-tag">Archive 04</span>
-            <h2>A Little Time Capsule</h2>
-            <p>Four fragments of us preserved across this year.</p>
-        </div>
-
-        <div class="capsule-jar-area">
-            <div class="capsule-jar-icon" title="Tap the jar">🫙</div>
-        </div>
-
-        <div class="capsule-messages-grid">
-            <div class="capsule-card glass-card">
-                <h4>01 / Unforgettable</h4>
-                <p>That evening where we didn't check our phones once—just endless conversations and December air.</p>
-            </div>
-            <div class="capsule-card glass-card">
-                <h4>02 / What I Adore</h4>
-                <p>The quiet grace you carry, and how your laugh always makes the noise around us fade away.</p>
-            </div>
-            <div class="capsule-card glass-card">
-                <h4>03 / Made Me Smile</h4>
-                <p>Every time you look at something with complete wonder, reminding me to pay attention to the little things.</p>
-            </div>
-            <div class="capsule-card glass-card">
-                <h4>04 / Wish For Us</h4>
-                <p>More patience, more kindness, and more mornings where we wake up knowing we're exactly where we belong.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 6: FINALE -->
-    <section id="finale" class="section">
-        <img src="https://file.garden/azQPR2cdzg2HcEAN/5F25D49D-32AD-45E4-9B2B-D6A9A267B9C9.png" alt="Shreya Finale Portrait" class="finale-hero-image">
-
-        <div class="finale-greetings">
-            <span class="finale-subtitle">Happy New Year, Shreya.</span>
-            <h2>A new year, more memories, more little moments.</h2>
-            <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 520px; margin: 12px auto 32px;">I’m glad our paths crossed.</p>
-        </div>
-
-        <a href="#hero" class="btn-primary">
-            <span>Start from the beginning</span>
-            <span>&uarr;</span>
-        </a>
-    </section>
-
-    <!-- Chapter Navigation -->
-    <nav class="chapter-nav" aria-label="Chapter navigation">
-        <button onclick="scrollToSection('hero')">Universe</button>
-        <button onclick="scrollToSection('scrapbook')">Book</button>
-        <button onclick="scrollToSection('penguins')">Penguins</button>
-        <button onclick="scrollToSection('letter')">Letter</button>
-        <button onclick="scrollToSection('capsule')">Capsule</button>
-        <button onclick="scrollToSection('finale')">Finale</button>
-    </nav>
-
-    <!-- Audio -->
     <audio id="bg-audio" loop preload="auto">
         <source src="https://file.garden/azQPR2cdzg2HcEAN/Meri_Banogi_Kya_Rito_Riba_Official_Music_Lyrics_Video256k.mp3" type="audio/mpeg">
     </audio>
 
     <script>
-        const CONFIG = {
-            videoCards: [
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-12.mp4", caption: "A moment worth replaying" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/17be8262-9a26-448b-b0b8-3c76754660a6.mp4", caption: "Little clip from us" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-11.mp4", caption: "One of my favourites" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-07-45.mp4", caption: "Just us being us" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/88ca0c4a-cf4e-4723-80db-ab964bb2fe25.mp4", caption: "Caught on camera" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-27-16-30-12.mp4", caption: "December memory" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/22F03B63-5BD0-45E8-9064-D601C86F5951.mp4", caption: "Replay this anytime" }
-            ],
-            photoEntries: [
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8228.jpeg", caption: "Memory #1" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8232.jpeg", caption: "Memory #2" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8229.jpeg", caption: "Memory #3" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8222.jpeg", caption: "Memory #4" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8223.jpeg", caption: "Memory #5" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8230.jpeg", caption: "Memory #6" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8236.jpeg", caption: "Memory #7" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8231.jpeg", caption: "Memory #8" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8226.jpeg", caption: "Memory #9" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/8c41d11c-4aa6-4986-9aa0-a9be45fb8ddc.jpeg", caption: "Memory #10" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8224.jpeg", caption: "Memory #11" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8214.jpeg", caption: "Memory #12" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8218.jpeg", caption: "Memory #13" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8235.jpeg", caption: "Memory #14" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8237.jpeg", caption: "Memory #15" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8216.jpeg", caption: "Memory #16" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8217.jpeg", caption: "Memory #17" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8215.jpeg", caption: "Memory #18" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8211.jpeg", caption: "Memory #19" },
-                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8234.jpeg", caption: "Memory #20" }
-            ]
-        };
-
         const allMemories = [
-            ...CONFIG.videoCards.map(v => ({ type: 'video', url: v.url, caption: v.caption, sub: 'Video Clip' })),
-            ...CONFIG.photoEntries.map((p, i) => ({ type: 'photo', url: p.url, caption: p.caption, sub: `Page ${i + 1}` }))
+            { type: 'video', url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-12.mp4", caption: "A moment worth replaying" },
+            { type: 'video', url: "https://file.garden/azQPR2cdzg2HcEAN/17be8262-9a26-448b-b0b8-3c76754660a6.mp4", caption: "Little clip from us" },
+            { type: 'video', url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-11.mp4", caption: "One of my favourites" },
+            { type: 'video', url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-07-45.mp4", caption: "Just us being us" },
+            { type: 'photo', url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8228.jpeg", caption: "Memory #1" },
+            { type: 'photo', url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8232.jpeg", caption: "Memory #2" }
         ];
 
         let currentPage = 0;
         const bookScene = document.getElementById('book-scene');
-        const prevBtn = document.getElementById('prev-page-btn');
-        const nextBtn = document.getElementById('next-page-btn');
-        const counterEl = document.getElementById('book-counter');
 
-        function buildBook() {
+        function renderBook() {
             bookScene.innerHTML = '';
             allMemories.forEach((item, index) => {
                 const page = document.createElement('div');
                 page.className = 'book-page';
-                page.dataset.index = index;
+                if (index !== currentPage) page.classList.add('hidden');
 
-                // Create empty media container initially
-                page.innerHTML = `
-                    <div class="page-media-box" data-media-index="${index}"></div>
-                    <div class="page-meta">
-                        <h3 class="page-caption">${item.caption}</h3>
-                        <span class="page-sub">${item.sub}</span>
-                    </div>
-                `;
+                if (item.type === 'video') {
+                    page.innerHTML = `
+                        <div class="page-media-box">
+                            <video src="${item.url}" autoplay loop muted playsinline webkit-playsinline></video>
+                        </div>
+                        <h3>${item.caption}</h3>
+                    `;
+                } else {
+                    page.innerHTML = `
+                        <div class="page-media-box">
+                            <img src="${item.url}" alt="${item.caption}">
+                        </div>
+                        <h3>${item.caption}</h3>
+                    `;
+                }
                 bookScene.appendChild(page);
             });
-            updateBookView();
         }
 
-        function loadMediaForPage(pageIndex) {
-            const pageEl = document.querySelector(`.book-page[data-index="${pageIndex}"]`);
-            if (!pageEl) return;
-
-            const mediaBox = pageEl.querySelector('.page-media-box');
-            if (mediaBox.querySelector('video, img')) return; // Already loaded
-
-            const item = allMemories[pageIndex];
-            if (item.type === 'video') {
-                mediaBox.innerHTML = `<video src="${item.url}" controls playsinline webkit-playsinline muted loop preload="metadata"></video>`;
-                const video = mediaBox.querySelector('video');
-                if (video && pageIndex === currentPage) {
-                    video.play().catch(() => {});
-                }
-            } else {
-                mediaBox.innerHTML = `<img src="${item.url}" alt="${item.caption}" loading="lazy">`;
-            }
-        }
-
-        function unloadMediaForPage(pageIndex) {
-            const pageEl = document.querySelector(`.book-page[data-index="${pageIndex}"]`);
-            if (!pageEl) return;
-
-            const mediaBox = pageEl.querySelector('.page-media-box');
-            const video = mediaBox.querySelector('video');
-            if (video) {
-                video.pause();
-                video.src = '';
-                video.load();
-            }
-            mediaBox.innerHTML = ''; 
-        }
-
-        function updateBookView() {
-            const pages = document.querySelectorAll('.book-page');
-            pages.forEach((page, index) => {
-                page.classList.remove('flipped', 'active-page', 'next-page');
-
-                if (index < currentPage) {
-                    page.classList.add('flipped');
-                    unloadMediaForPage(index);
-                } else if (index === currentPage) {
-                    page.classList.add('active-page');
-                    loadMediaForPage(index);
-                } else if (index === currentPage + 1) {
-                    page.classList.add('next-page');
-                    loadMediaForPage(index); // Preload next
-                } else {
-                    page.style.opacity = '0';
-                    page.style.zIndex = '1';
-                    unloadMediaForPage(index);
-                }
-            });
-
-            counterEl.textContent = `${currentPage + 1} / ${allMemories.length}`;
-            prevBtn.disabled = currentPage === 0;
-            nextBtn.disabled = currentPage === allMemories.length - 1;
-        }
-
-        prevBtn.addEventListener('click', () => {
-            if (currentPage > 0) {
-                currentPage--;
-                updateBookView();
-            }
-        });
-
-        nextBtn.addEventListener('click', () => {
+        document.getElementById('next-btn').addEventListener('click', () => {
             if (currentPage < allMemories.length - 1) {
                 currentPage++;
-                updateBookView();
+                renderBook();
             }
         });
 
-        // Touch Swipe Support for 3D Book
-        let touchStartX = 0;
-        let touchEndX = 0;
-        const touchArea = document.getElementById('book-touch-area');
-
-        touchArea.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        touchArea.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (diff > 50 && currentPage < allMemories.length - 1) {
-                currentPage++;
-                updateBookView();
-            } else if (diff < -50 && currentPage > 0) {
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentPage > 0) {
                 currentPage--;
-                updateBookView();
+                renderBook();
             }
-        }, { passive: true });
-
-        // Audio & Theme Controls
-        const audio = document.getElementById('bg-audio');
-        const audioIconPlay = document.getElementById('icon-play');
-        const audioIconPause = document.getElementById('icon-pause');
-        const audioToggleBtn = document.getElementById('audio-toggle-btn');
-        const themeToggleBtn = document.getElementById('theme-toggle-btn');
-        const openEnvelopeBtn = document.getElementById('open-envelope-btn');
-
-        function toggleAudio() {
-            if (audio.paused) {
-                audio.play().then(() => {
-                    audioIconPlay.style.display = 'none';
-                    audioIconPause.style.display = 'block';
-                }).catch(() => {});
-            } else {
-                audio.pause();
-                isPlaying = false;
-                audioIconPlay.style.display = 'block';
-                audioIconPause.style.display = 'none';
-            }
-        }
-
-        audioToggleBtn.addEventListener('click', toggleAudio);
-        openEnvelopeBtn.addEventListener('click', () => {
-            toggleAudio();
-            scrollToSection('scrapbook');
         });
 
-        themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('mode-warm');
-        });
-
-        function scrollToSection(id) {
-            const target = document.getElementById(id);
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Stars & Fireworks
-        const bgCanvas = document.getElementById('bg-canvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const fwCanvas = document.getElementById('fireworks-canvas');
-        const fwCtx = fwCanvas.getContext('2d');
-
-        function resizeCanvases() {
-            bgCanvas.width = window.innerWidth;
-            bgCanvas.height = window.innerHeight;
-            fwCanvas.width = window.innerWidth;
-            fwCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvases);
-        resizeCanvases();
-
-        const stars = Array.from({ length: 120 }, () => ({
-            x: Math.random() * bgCanvas.width,
-            y: Math.random() * bgCanvas.height,
-            r: Math.random() * 1.5 + 0.4,
-            a: Math.random() * 0.8 + 0.2,
-            s: Math.random() * 0.02 + 0.005
-        }));
-
-        function animateStars() {
-            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-            stars.forEach(st => {
-                st.a += st.s;
-                if (st.a > 1 || st.a < 0.2) st.s = -st.s;
-                bgCtx.beginPath();
-                bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-                bgCtx.fillStyle = `rgba(255,255,255,${st.a})`;
-                bgCtx.fill();
-            });
-            requestAnimationFrame(animateStars);
-        }
-
-        const particles = [];
-        function burst(x, y) {
-            const colors = ['#d4affa', '#ffc4cb', '#ffffff', '#7b61ff'];
-            for (let i = 0; i < 40; i++) {
-                const ang = Math.random() * Math.PI * 2;
-                const spd = Math.random() * 5 + 1.5;
-                particles.push({
-                    x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-                    alpha: 1, color: colors[Math.floor(Math.random() * colors.length)]
-                });
-            }
-        }
-        function animateFireworks() {
-            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.alpha -= 0.016;
-                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-                fwCtx.save();
-                fwCtx.globalAlpha = p.alpha;
-                fwCtx.fillStyle = p.color;
-                fwCtx.beginPath();
-                fwCtx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-                fwCtx.fill();
-                fwCtx.restore();
-            }
-            requestAnimationFrame(animateFireworks);
-        }
-
-        // Loading & Startup
-        window.addEventListener('DOMContentLoaded', () => {
-            buildBook();
-            animateStars();
-            animateFireworks();
-
-            const fill = document.getElementById('loading-fill');
-            const label = document.getElementById('loading-label');
-            const screen = document.getElementById('loading-screen');
-            let p = 0;
-            const timer = setInterval(() => {
-                p += 25;
-                if (p >= 100) {
-                    p = 100;
-                    clearInterval(timer);
-                    label.textContent = "Welcome to Shreya's Universe";
-                    setTimeout(() => {
-                        screen.style.opacity = '0';
-                        screen.style.visibility = 'hidden';
-                    }, 300);
-                }
-                fill.style.width = p + '%';
-            }, 120);
-
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        if (entry.target.id === 'finale') {
-                            burst(window.innerWidth * 0.5, window.innerHeight * 0.4);
-                        }
-                    }
-                });
-            }, { threshold: 0.15 });
-            document.querySelectorAll('.section').forEach(s => observer.observe(s));
-        });
+        renderBook();
     </script>
 </body>
 </html>
