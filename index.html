@@ -10,7 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Palette & Atmospheric Themes */
             --bg-primary: #0b0914;
             --bg-secondary: #16122d;
             --bg-tertiary: #1f1938;
@@ -92,16 +91,9 @@
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 1;
         }
-
-        canvas#bg-canvas {
-            z-index: 0;
-        }
-
-        canvas#fireworks-canvas {
-            z-index: 8;
-        }
+        canvas#bg-canvas { z-index: 0; }
+        canvas#fireworks-canvas { z-index: 8; }
 
         /* Section Layout */
         .section {
@@ -112,7 +104,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 85px 20px 48px;
+            padding: 85px 20px 96px;
             max-width: 960px;
             margin: 0 auto;
             opacity: 0;
@@ -123,10 +115,6 @@
         .section.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        section.chapter-nav-active {
-            padding-bottom: 96px;
         }
 
         /* Typography */
@@ -140,7 +128,7 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
             max-width: 720px;
         }
 
@@ -182,7 +170,7 @@
 
         /* Ambient Orbs */
         .ambient-orb {
-            position: absolute;
+            position: fixed;
             width: 320px;
             height: 320px;
             border-radius: 50%;
@@ -190,10 +178,9 @@
             z-index: 1;
             filter: blur(85px);
             mix-blend-mode: screen;
-            opacity: 0.45;
+            opacity: 0.4;
             transition: var(--transition-theme);
         }
-
         .orb-1 { top: 10%; right: 10%; background: radial-gradient(circle, rgba(123, 97, 255, 0.4), transparent); }
         .orb-2 { bottom: 10%; left: 10%; background: radial-gradient(circle, rgba(212, 175, 250, 0.3), transparent); }
 
@@ -210,71 +197,57 @@
         /* Chapter Navigation Pill Bar */
         .chapter-nav {
             position: fixed;
-            bottom: 24px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 30;
             display: flex;
             align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            background: rgba(18, 14, 38, 0.78);
+            gap: 4px;
+            padding: 8px 10px;
+            background: rgba(18, 14, 38, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-subtle);
             border-radius: 999px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 95vw;
+            overflow-x: auto;
         }
 
         .chapter-nav button {
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-family: var(--font-body);
             font-weight: 500;
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.3s var(--ease-spring);
-            position: relative;
-        }
-
-        .chapter-nav button::after {
-            content: "";
-            position: absolute;
-            bottom: 3px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--accent-primary);
-            transition: all 0.3s var(--ease-spring);
-            transform: translateX(-50%);
+            white-space: nowrap;
         }
 
         .chapter-nav button.active, .chapter-nav button:hover {
             color: #fff;
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(212, 175, 250, 0.2);
         }
 
-        .chapter-nav button.active::after {
-            width: 20px;
-        }
-
-        /* Floating Controls Container */
+        /* Floating Controls */
         .floating-controls {
             position: fixed;
-            top: 24px;
-            right: 24px;
+            top: 20px;
+            right: 20px;
             z-index: 25;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .icon-btn {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background: rgba(18, 14, 38, 0.65);
             backdrop-filter: blur(12px);
@@ -315,10 +288,6 @@
             font-size: 1.5rem;
             color: var(--text-primary);
             margin-bottom: 24px;
-            letter-spacing: -0.01em;
-            opacity: 0;
-            transform: translateY(12px);
-            animation: fadeInReveal 0.8s ease forwards 0.3s;
         }
 
         .loading-bar-track {
@@ -327,8 +296,6 @@
             background: rgba(212, 175, 250, 0.12);
             border-radius: 999px;
             overflow: hidden;
-            opacity: 0;
-            animation: fadeInReveal 0.8s ease forwards 0.6s;
         }
 
         .loading-bar-fill {
@@ -348,10 +315,6 @@
             text-transform: uppercase;
         }
 
-        @keyframes fadeInReveal {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         /* BUTTON PRIMARY */
         .btn-primary {
             display: inline-flex;
@@ -359,7 +322,7 @@
             gap: 12px;
             background: linear-gradient(135deg, rgba(212, 175, 250, 0.18), rgba(123, 97, 255, 0.22));
             color: #fff;
-            padding: 16px 32px;
+            padding: 14px 28px;
             border-radius: 999px;
             border: 1px solid var(--border-glow);
             font-family: var(--font-body);
@@ -369,27 +332,22 @@
             transition: all 0.35s var(--ease-spring);
             text-decoration: none;
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 10px 30px -10px rgba(123, 97, 255, 0.35);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px) scale(1.02);
             box-shadow: 0 15px 35px -5px rgba(212, 175, 250, 0.35);
-            background: linear-gradient(135deg, rgba(212, 175, 250, 0.25), rgba(123, 97, 255, 0.32));
             border-color: #e0d0ff;
         }
 
-        /* SECTION 1: THE OPENING EXPERIENCE */
+        /* SECTION 1: HERO */
         #hero {
-            justify-content: center;
             text-align: center;
-            min-height: 100vh;
         }
 
         .hero-title-group {
             max-width: 720px;
-            margin-bottom: 56px;
+            margin-bottom: 48px;
         }
 
         .hero-greeting {
@@ -404,7 +362,6 @@
             font-family: var(--font-display);
             font-size: clamp(2.5rem, 7vw, 4.25rem);
             font-weight: 700;
-            line-height: 1.05;
             background: linear-gradient(135deg, #ffffff 30%, #d8cbeb 65%, #9e93bf 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -412,33 +369,18 @@
         }
 
         .hero-subtitle {
-            font-family: var(--font-body);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-secondary);
             font-weight: 300;
             line-height: 1.6;
         }
 
-        /* 3D Envelope Wrapper */
         .envelope-container {
             position: relative;
             cursor: pointer;
-            width: 280px;
-            height: 200px;
+            width: 260px;
+            height: 185px;
             margin: 0 auto;
-            perspective: 800px;
-        }
-
-        .envelope-card {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .envelope-container:hover .envelope-card {
-            transform: translateY(-6px);
         }
 
         .envelope-body {
@@ -453,176 +395,218 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            overflow: hidden;
+            transition: transform 0.3s ease;
         }
 
-        .envelope-body::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(212,175,250,0.1) 0%, transparent 70%);
-            pointer-events: none;
+        .envelope-container:hover .envelope-body {
+            transform: translateY(-6px);
+            border-color: var(--border-glow);
         }
 
         .envelope-icon {
-            font-size: 3rem;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 0 16px rgba(212, 175, 250, 0.4));
+            font-size: 2.8rem;
+            margin-bottom: 10px;
             animation: envelopePulse 3s infinite ease-in-out;
         }
 
         @keyframes envelopePulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+            50% { transform: scale(1.08); }
         }
 
         .envelope-cta {
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--accent-primary);
         }
 
-        /* SECTION 2: LITTLE MOMENTS, BIG MEMORIES (SCRAPBOOK) */
+        /* SECTION 2: 3D E-BOOK SCRAPBOOK */
         #scrapbook {
-            align-items: stretch;
-            min-height: 100vh;
-            padding-top: 100px;
+            width: 100%;
         }
 
-        .scrapbook-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
-            margin-top: 24px;
+        .book-wrapper {
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+            perspective: 1800px;
+            user-select: none;
+            touch-action: pan-y;
         }
 
-        @media (max-width: 900px) {
-            .scrapbook-layout {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
+        .book-scene {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            transform-style: preserve-3d;
+            border-radius: 16px 24px 24px 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), -8px 0 20px rgba(0, 0, 0, 0.4);
+            background: #141026;
         }
 
-        /* Left Column Card Controls */
-        .scrapbook-controls {
+        /* Spine effect on left side */
+        .book-scene::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 18px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,255,255,0.08), rgba(0,0,0,0.25));
+            border-radius: 16px 0 0 16px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .book-page {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+            backface-visibility: hidden;
+            border-radius: 12px 22px 22px 12px;
+            background: linear-gradient(145deg, #1b1633 0%, #120e24 100%);
+            border: 1px solid var(--border-subtle);
+            padding: 20px 20px 20px 28px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            position: sticky;
-            top: 100px;
+            justify-content: space-between;
+            box-shadow: inset 12px 0 24px rgba(0,0,0,0.35);
+            overflow: hidden;
         }
 
-        .memory-picker-btn {
-            padding: 18px 24px;
-            border-radius: 16px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.3s var(--ease-spring);
+        .book-page.flipped {
+            transform: rotateY(-165deg);
+            opacity: 0;
+            pointer-events: none;
         }
 
-        .memory-picker-btn h4 {
+        .book-page.active-page {
+            transform: rotateY(0deg);
+            opacity: 1;
+            z-index: 20;
+        }
+
+        .book-page.next-page {
+            transform: rotateY(0deg);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .page-media-box {
+            width: 100%;
+            height: 360px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #08060f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .page-media-box img, .page-media-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .page-meta {
+            text-align: center;
+            padding-top: 12px;
+        }
+
+        .page-caption {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             color: var(--text-primary);
             margin-bottom: 4px;
         }
 
-        .memory-picker-btn p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
+        .page-sub {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
-        .memory-picker-btn.active, .memory-picker-btn:hover {
+        .book-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .book-btn {
             background: rgba(255, 255, 255, 0.06);
-            border-color: var(--border-glow);
-            transform: translateX(4px);
-        }
-
-        /* Right Column Media Display Arena */
-        .scrapbook-stage {
-            min-height: 520px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 32px;
-        }
-
-        .media-viewer {
-            width: 100%;
-            height: 380px;
-            position: relative;
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .media-viewer img, .media-viewer video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        .memory-caption {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            text-align: center;
+            border: 1px solid var(--border-subtle);
             color: var(--text-primary);
-            margin-bottom: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
         }
 
-        .memory-date {
+        .book-btn:hover:not(:disabled) {
+            background: rgba(212, 175, 250, 0.2);
+            border-color: var(--border-glow);
+        }
+
+        .book-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .book-counter {
             font-family: var(--font-mono);
             font-size: 0.8rem;
-            color: var(--accent-primary);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            color: var(--text-secondary);
         }
 
-        /* SECTION 3: THE PENGUIN CORNER */
+        .swipe-hint {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            letter-spacing: 0.08em;
+        }
+
+        /* SECTION 3: PENGUIN CORNER */
         #penguins {
             text-align: center;
-            min-height: 95vh;
         }
 
         .penguin-diorama {
             position: relative;
             width: 100%;
-            max-width: 760px;
-            height: 380px;
-            margin: 40px auto 32px;
+            max-width: 720px;
+            height: 300px;
+            margin: 24px auto;
             background: var(--bg-secondary);
             border: 1px solid var(--border-subtle);
             border-radius: 24px;
-            overflow: hidden;
             display: flex;
             align-items: flex-end;
             justify-content: space-around;
-            padding-bottom: 36px;
-            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+            padding-bottom: 28px;
         }
 
         .penguin-svg-wrapper {
-            width: 90px;
-            height: 140px;
-            position: relative;
+            width: 85px;
+            height: 130px;
             animation: penguinWaddle 5s infinite ease-in-out;
-            cursor: pointer;
         }
-
-        .penguin-svg-wrapper:nth-child(2) {
-            animation-delay: 1.5s;
-        }
+        .penguin-svg-wrapper:nth-child(2) { animation-delay: 1.5s; }
 
         @keyframes penguinWaddle {
             0%, 100% { transform: translateY(0) rotate(-2deg); }
@@ -632,126 +616,94 @@
         .penguin-story {
             max-width: 640px;
             margin: 0 auto;
+            padding: 28px;
         }
 
         .penguin-quote {
             font-family: var(--font-display);
             font-style: italic;
-            font-size: 1.45rem;
+            font-size: 1.3rem;
             line-height: 1.6;
             color: var(--text-primary);
-            margin-bottom: 24px;
-            padding: 32px;
-            background: var(--glass-bg);
-            border-radius: 16px;
+            margin-bottom: 16px;
             border-left: 3px solid var(--accent-primary);
+            padding-left: 16px;
             text-align: left;
         }
 
         .penguin-memory-box {
-            font-family: var(--font-body);
-            font-size: 1.05rem;
+            font-size: 1rem;
             line-height: 1.7;
             color: var(--text-secondary);
             text-align: left;
         }
 
-        /* SECTION 4: A LETTER FOR HER */
-        #letter {
-            min-height: 100vh;
-        }
-
+        /* SECTION 4: LETTER */
         .letter-envelope {
             width: 100%;
-            max-width: 680px;
-            min-height: 540px;
+            max-width: 660px;
             background: #fffdf9;
             color: #1c1917;
-            padding: 64px 56px;
+            padding: 48px 40px;
             border-radius: 12px;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
             text-align: left;
             margin: 0 auto;
-            border: 1px solid rgba(28, 25, 23, 0.08);
         }
 
         .letter-envelope::before {
             content: "✦";
             position: absolute;
-            top: 32px;
-            right: 32px;
-            color: #d4affa;
+            top: 24px;
+            right: 24px;
+            color: #9f7aea;
             font-size: 1.4rem;
         }
 
         .letter-content {
             font-family: var(--font-display);
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             line-height: 1.8;
             color: #26211e;
         }
 
         .letter-signoff {
             font-family: var(--font-handwriting);
-            font-size: 2.15rem;
+            font-size: 2rem;
             color: #57534e;
-            margin-top: 48px;
+            margin-top: 36px;
             text-align: right;
         }
 
         /* SECTION 5: TIME CAPSULE */
-        #capsule {
-            min-height: 100vh;
-        }
-
         .capsule-jar-area {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 40px 0;
             text-align: center;
+            margin: 24px 0 36px;
         }
 
         .capsule-jar-icon {
-            font-size: 6rem;
+            font-size: 5rem;
             cursor: pointer;
+            display: inline-block;
             animation: jarFloat 6s infinite ease-in-out;
-            transition: transform 0.3s var(--ease-spring);
         }
 
         @keyframes jarFloat {
-            0%, 100% { transform: translateY(0px) rotate(-1deg); }
-            50% { transform: translateY(-12px) rotate(1deg); }
-        }
-
-        .capsule-jar-icon:hover {
-            transform: scale(1.1) !important;
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
         }
 
         .capsule-messages-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
             width: 100%;
         }
 
         .capsule-card {
-            padding: 32px;
+            padding: 28px;
             border-radius: 20px;
-            transition: all 0.4s var(--ease-spring);
-            opacity: 0.85;
-        }
-
-        .capsule-card:hover {
-            opacity: 1;
-            border-color: var(--border-glow);
-            transform: translateY(-4px);
         }
 
         .capsule-card h4 {
@@ -760,38 +712,35 @@
             text-transform: uppercase;
             letter-spacing: 0.12em;
             color: var(--accent-primary);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .capsule-card p {
             font-family: var(--font-display);
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: var(--text-primary);
             line-height: 1.5;
         }
 
-        /* SECTION 6: THE NEW YEAR FINALE */
+        /* SECTION 6: FINALE */
         #finale {
             text-align: center;
-            min-height: 100vh;
-            justify-content: center;
-            z-index: 10;
         }
 
         .finale-hero-image {
-            width: 280px;
-            height: 380px;
+            width: 260px;
+            height: 350px;
             border-radius: 20px;
             object-fit: cover;
             border: 1px solid var(--border-glow);
             box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
-            margin: 0 auto 48px;
+            margin: 0 auto 36px;
             display: block;
         }
 
         .finale-greetings h2 {
-            font-size: clamp(2.75rem, 8vw, 5rem);
-            margin-bottom: 16px;
+            font-size: clamp(2.2rem, 7vw, 4.2rem);
+            margin-bottom: 12px;
             background: linear-gradient(135deg, #ffffff 0%, #d8cbeb 50%, #b3a0df 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -799,40 +748,17 @@
 
         .finale-subtitle {
             font-family: var(--font-handwriting);
-            font-size: 2.25rem;
+            font-size: 2.1rem;
             color: var(--accent-primary);
-            margin-bottom: 24px;
+            margin-bottom: 16px;
             display: block;
         }
 
-        /* Responsive Breakpoints */
         @media (max-width: 600px) {
-            .section {
-                padding: 72px 16px 64px;
-            }
-
-            .chapter-nav {
-                width: 92%;
-                justify-content: space-around;
-            }
-
-            .chapter-nav button {
-                padding: 5px 10px;
-                font-size: 0.72rem;
-            }
-
-            .envelope-container {
-                width: 240px;
-                height: 170px;
-            }
-
-            .letter-envelope {
-                padding: 40px 28px;
-            }
-
-            .letter-content {
-                font-size: 1.15rem;
-            }
+            .book-scene { height: 440px; }
+            .page-media-box { height: 310px; }
+            .letter-envelope { padding: 32px 24px; }
+            .letter-content { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -852,20 +778,20 @@
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
 
-    <!-- Floating Top Controls -->
+    <!-- Floating Controls -->
     <div class="floating-controls">
         <button class="icon-btn" id="audio-toggle-btn" aria-label="Toggle Music" title="Toggle Music">
-            <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
                 <rect x="6" y="4" width="4" height="16"></rect>
                 <rect x="14" y="4" width="4" height="16"></rect>
             </svg>
         </button>
 
         <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
         </button>
@@ -880,7 +806,7 @@
         <div class="loading-text" id="loading-label">Gathering the stars...</div>
     </section>
 
-    <!-- SECTION 1: THE OPENING EXPERIENCE -->
+    <!-- SECTION 1: HERO -->
     <section id="hero" class="section visible">
         <div class="hero-title-group">
             <span class="hero-greeting">Hey, Shreya!</span>
@@ -889,39 +815,36 @@
         </div>
 
         <div class="envelope-container" id="open-envelope-btn">
-            <div class="envelope-card glass-card">
-                <div class="envelope-body">
-                    <span class="envelope-icon">✉️</span>
-                    <span class="envelope-cta">Open your surprise &rarr;</span>
-                </div>
+            <div class="envelope-body">
+                <span class="envelope-icon">✉️</span>
+                <span class="envelope-cta">Open your surprise &rarr;</span>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: LITTLE MOMENTS, BIG MEMORIES (SCRAPBOOK) -->
+    <!-- SECTION 2: 3D E-BOOK SCRAPBOOK -->
     <section id="scrapbook" class="section">
         <div class="section-header">
             <span class="section-tag">Archive 01</span>
-            <h2>Little moments, big memories.</h2>
-            <p>Every Polaroid holds a piece of time we spent together.</p>
+            <h2>Our Memory Book</h2>
+            <p>Swipe left/right or tap Next to turn the pages.</p>
         </div>
 
-        <div class="scrapbook-layout">
-            <div class="scrapbook-controls" id="memory-controls">
-                <!-- Buttons auto-populated by JavaScript -->
+        <div class="book-wrapper" id="book-touch-area">
+            <div class="book-scene" id="book-scene">
+                <!-- 3D pages populated by JS -->
             </div>
 
-            <div class="scrapbook-stage glass-card">
-                <div class="media-viewer" id="memory-viewer">
-                    <!-- Media auto-populated by JavaScript -->
-                </div>
-                <h3 class="memory-caption" id="memory-caption">Select a memory</h3>
-                <span class="memory-date" id="memory-date"></span>
+            <div class="book-controls">
+                <button class="book-btn" id="prev-page-btn">&larr; Prev Page</button>
+                <span class="book-counter" id="book-counter">1 / 1</span>
+                <button class="book-btn" id="next-page-btn">Next Page &rarr;</button>
             </div>
+            <p class="swipe-hint">✦ Tip: Swipe left or right on the book to flip ✦</p>
         </div>
     </section>
 
-    <!-- SECTION 3: THE PENGUIN CORNER -->
+    <!-- SECTION 3: PENGUIN CORNER -->
     <section id="penguins" class="section">
         <div class="section-header">
             <span class="section-tag">Archive 02</span>
@@ -929,7 +852,7 @@
             <p>Because some chapters in our story don't need words—just a little warmth.</p>
         </div>
 
-        <div class="penguin-diorama glass-card">
+        <div class="penguin-diorama">
             <div class="penguin-svg-wrapper">
                 <svg viewBox="0 0 100 140" fill="none">
                     <path d="M50 15C33 15 20 28 20 65V125H80V65C80 28 67 15 50 15Z" fill="#18181b"/>
@@ -966,7 +889,7 @@
         </div>
     </section>
 
-    <!-- SECTION 4: A LETTER FOR HER -->
+    <!-- SECTION 4: LETTER -->
     <section id="letter" class="section">
         <div class="section-header">
             <span class="section-tag">Archive 03</span>
@@ -974,8 +897,8 @@
             <p>An honest page from my thoughts to yours.</p>
         </div>
 
-        <div class="letter-envelope" id="letter-envelope">
-            <div class="letter-content" id="letter-text">
+        <div class="letter-envelope">
+            <div class="letter-content">
                 Shreya,<br><br>
                 If I tried to put every memory into chronological order, I’d miss the point of why any of it matters. What sticks isn't just the highlight reel—it’s the quiet pauses, the way even a crowded room feels still when we talk, and how easily my days became anchored to yours.<br><br>
                 Thank you for being my favorite rhythm. Let’s keep building this universe, one quiet moment at a time.<br>
@@ -984,7 +907,7 @@
         </div>
     </section>
 
-    <!-- SECTION 5: A LITTLE TIME CAPSULE -->
+    <!-- SECTION 5: TIME CAPSULE -->
     <section id="capsule" class="section">
         <div class="section-header">
             <span class="section-tag">Archive 04</span>
@@ -993,8 +916,7 @@
         </div>
 
         <div class="capsule-jar-area">
-            <div class="capsule-jar-icon" id="capsule-jar" title="Tap the jar">🫙</div>
-            <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">Tap the jar to break the seal</p>
+            <div class="capsule-jar-icon" title="Tap the jar">🫙</div>
         </div>
 
         <div class="capsule-messages-grid">
@@ -1017,14 +939,14 @@
         </div>
     </section>
 
-    <!-- SECTION 6: THE NEW YEAR FINALE -->
+    <!-- SECTION 6: FINALE -->
     <section id="finale" class="section">
-        <img src="https://file.garden/azQPR2cdzg2HcEAN/5F25D49D-32AD-45E4-9B2B-D6A9A267B9C9.png" alt="Shreya Finale Portrait" class="finale-hero-image" id="finale-photo" crossorigin="anonymous">
+        <img src="https://file.garden/azQPR2cdzg2HcEAN/5F25D49D-32AD-45E4-9B2B-D6A9A267B9C9.png" alt="Shreya Finale Portrait" class="finale-hero-image">
 
         <div class="finale-greetings">
             <span class="finale-subtitle">Happy New Year, Shreya.</span>
             <h2>A new year, more memories, more little moments.</h2>
-            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 520px; margin: 16px auto 36px;">I’m glad our paths crossed.</p>
+            <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 520px; margin: 12px auto 32px;">I’m glad our paths crossed.</p>
         </div>
 
         <a href="#hero" class="btn-primary">
@@ -1033,147 +955,246 @@
         </a>
     </section>
 
-    <!-- Chapter Navigation Pill -->
+    <!-- Chapter Navigation -->
     <nav class="chapter-nav" aria-label="Chapter navigation">
         <button onclick="scrollToSection('hero')">Universe</button>
-        <button onclick="scrollToSection('scrapbook')">Scrapbook</button>
+        <button onclick="scrollToSection('scrapbook')">Book</button>
         <button onclick="scrollToSection('penguins')">Penguins</button>
         <button onclick="scrollToSection('letter')">Letter</button>
         <button onclick="scrollToSection('capsule')">Capsule</button>
         <button onclick="scrollToSection('finale')">Finale</button>
     </nav>
 
-    <!-- Audio Element -->
+    <!-- Audio -->
     <audio id="bg-audio" loop preload="auto">
         <source src="https://file.garden/azQPR2cdzg2HcEAN/Meri_Banogi_Kya_Rito_Riba_Official_Music_Lyrics_Video256k.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
     </audio>
 
     <script>
-        /*********** AUDIO & CONFIGURATION ***********/
         const CONFIG = {
-            audioUrl: "https://file.garden/azQPR2cdzg2HcEAN/Meri_Banogi_Kya_Rito_Riba_Official_Music_Lyrics_Video256k.mp3",
-            mediaMap: {
-                videoCards: [
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-12.mp4", caption: "A moment worth replaying" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/17be8262-9a26-448b-b0b8-3c76754660a6.mp4", caption: "Little clip from us" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-11.mp4", caption: "One of my favourites" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-07-45.mp4", caption: "Just us being us" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/88ca0c4a-cf4e-4723-80db-ab964bb2fe25.mp4", caption: "Caught on camera" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-27-16-30-12.mp4", caption: "December memory" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/22F03B63-5BD0-45E8-9064-D601C86F5951.mp4", caption: "Replay this anytime" }
-                ],
-                photoEntries: [
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8228.jpeg", date: "", caption: "Memory #1" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8232.jpeg", date: "", caption: "Memory #2" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8229.jpeg", date: "", caption: "Memory #3" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8222.jpeg", date: "", caption: "Memory #4" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8223.jpeg", date: "", caption: "Memory #5" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8230.jpeg", date: "", caption: "Memory #6" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8236.jpeg", date: "", caption: "Memory #7" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8231.jpeg", date: "", caption: "Memory #8" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8226.jpeg", date: "", caption: "Memory #9" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/8c41d11c-4aa6-4986-9aa0-a9be45fb8ddc.jpeg", date: "", caption: "Memory #10" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8224.jpeg", date: "", caption: "Memory #11" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8214.jpeg", date: "", caption: "Memory #12" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8218.jpeg", date: "", caption: "Memory #13" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8235.jpeg", date: "", caption: "Memory #14" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8237.jpeg", date: "", caption: "Memory #15" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8216.jpeg", date: "", caption: "Memory #16" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8217.jpeg", date: "", caption: "Memory #17" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8215.jpeg", date: "", caption: "Memory #18" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8211.jpeg", date: "", caption: "Memory #19" },
-                    { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8234.jpeg", date: "", caption: "Memory #20" }
-                ],
-                finalePhoto: "https://file.garden/azQPR2cdzg2HcEAN/5F25D49D-32AD-45E4-9B2B-D6A9A267B9C9.png"
-            }
+            videoCards: [
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-12.mp4", caption: "A moment worth replaying" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/17be8262-9a26-448b-b0b8-3c76754660a6.mp4", caption: "Little clip from us" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-06-11.mp4", caption: "One of my favourites" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-06-23-07-45.mp4", caption: "Just us being us" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/88ca0c4a-cf4e-4723-80db-ab964bb2fe25.mp4", caption: "Caught on camera" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/VIDEO-2026-12-27-16-30-12.mp4", caption: "December memory" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/22F03B63-5BD0-45E8-9064-D601C86F5951.mp4", caption: "Replay this anytime" }
+            ],
+            photoEntries: [
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8228.jpeg", caption: "Memory #1" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8232.jpeg", caption: "Memory #2" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8229.jpeg", caption: "Memory #3" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8222.jpeg", caption: "Memory #4" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8223.jpeg", caption: "Memory #5" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8230.jpeg", caption: "Memory #6" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8236.jpeg", caption: "Memory #7" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8231.jpeg", caption: "Memory #8" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8226.jpeg", caption: "Memory #9" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/8c41d11c-4aa6-4986-9aa0-a9be45fb8ddc.jpeg", caption: "Memory #10" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8224.jpeg", caption: "Memory #11" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8214.jpeg", caption: "Memory #12" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8218.jpeg", caption: "Memory #13" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8235.jpeg", caption: "Memory #14" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8237.jpeg", caption: "Memory #15" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8216.jpeg", caption: "Memory #16" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8217.jpeg", caption: "Memory #17" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8215.jpeg", caption: "Memory #18" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8211.jpeg", caption: "Memory #19" },
+                { url: "https://file.garden/azQPR2cdzg2HcEAN/IMG_8234.jpeg", caption: "Memory #20" }
+            ]
         };
 
-        const bgCanvas = document.getElementById('bg-canvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const fireworksCanvas = document.getElementById('fireworks-canvas');
-        const fwCtx = fireworksCanvas.getContext('2d');
+        const allMemories = [
+            ...CONFIG.videoCards.map(v => ({ type: 'video', url: v.url, caption: v.caption, sub: 'Video Clip' })),
+            ...CONFIG.photoEntries.map((p, i) => ({ type: 'photo', url: p.url, caption: p.caption, sub: `Page ${i + 1}` }))
+        ];
+
+        let currentPage = 0;
+        const bookScene = document.getElementById('book-scene');
+        const prevBtn = document.getElementById('prev-page-btn');
+        const nextBtn = document.getElementById('next-page-btn');
+        const counterEl = document.getElementById('book-counter');
+
+        function buildBook() {
+            bookScene.innerHTML = '';
+            allMemories.forEach((item, index) => {
+                const page = document.createElement('div');
+                page.className = 'book-page';
+                page.dataset.index = index;
+
+                const mediaHtml = item.type === 'video'
+                    ? `<video src="${item.url}" controls playsinline webkit-playsinline muted loop preload="metadata"></video>`
+                    : `<img src="${item.url}" alt="${item.caption}" loading="lazy">`;
+
+                page.innerHTML = `
+                    <div class="page-media-box">${mediaHtml}</div>
+                    <div class="page-meta">
+                        <h3 class="page-caption">${item.caption}</h3>
+                        <span class="page-sub">${item.sub}</span>
+                    </div>
+                `;
+                bookScene.appendChild(page);
+            });
+            updateBookView();
+        }
+
+        function updateBookView() {
+            const pages = document.querySelectorAll('.book-page');
+            pages.forEach((page, index) => {
+                page.classList.remove('flipped', 'active-page', 'next-page');
+                const video = page.querySelector('video');
+
+                if (index < currentPage) {
+                    page.classList.add('flipped');
+                    if (video) video.pause();
+                } else if (index === currentPage) {
+                    page.classList.add('active-page');
+                    if (video) {
+                        video.play().catch(() => {});
+                    }
+                } else if (index === currentPage + 1) {
+                    page.classList.add('next-page');
+                    if (video) video.pause();
+                } else {
+                    page.style.opacity = '0';
+                    page.style.zIndex = '1';
+                    if (video) video.pause();
+                }
+            });
+
+            counterEl.textContent = `${currentPage + 1} / ${allMemories.length}`;
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === allMemories.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updateBookView();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < allMemories.length - 1) {
+                currentPage++;
+                updateBookView();
+            }
+        });
+
+        // Touch Swipe Support for 3D Book
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const touchArea = document.getElementById('book-touch-area');
+
+        touchArea.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        touchArea.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (diff > 50 && currentPage < allMemories.length - 1) {
+                currentPage++;
+                updateBookView();
+            } else if (diff < -50 && currentPage > 0) {
+                currentPage--;
+                updateBookView();
+            }
+        }, { passive: true });
+
+        // Audio & Theme Controls
         const audio = document.getElementById('bg-audio');
         const audioIconPlay = document.getElementById('icon-play');
         const audioIconPause = document.getElementById('icon-pause');
         const audioToggleBtn = document.getElementById('audio-toggle-btn');
         const themeToggleBtn = document.getElementById('theme-toggle-btn');
         const openEnvelopeBtn = document.getElementById('open-envelope-btn');
-        const loadingScreen = document.getElementById('loading-screen');
-        const loadingFill = document.getElementById('loading-fill');
-        const loadingLabel = document.getElementById('loading-label');
 
-        let isPlaying = false;
-        let isDarkMode = true;
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    audioIconPlay.style.display = 'none';
+                    audioIconPause.style.display = 'block';
+                }).catch(() => {});
+            } else {
+                audio.pause();
+                audioIconPlay.style.display = 'block';
+                audioIconPause.style.display = 'none';
+            }
+        }
 
-        /* Window Resizing */
+        audioToggleBtn.addEventListener('click', toggleAudio);
+        openEnvelopeBtn.addEventListener('click', () => {
+            toggleAudio();
+            scrollToSection('scrapbook');
+        });
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('mode-warm');
+        });
+
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Stars & Fireworks
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+
         function resizeCanvases() {
             bgCanvas.width = window.innerWidth;
             bgCanvas.height = window.innerHeight;
-            fireworksCanvas.width = window.innerWidth;
-            fireworksCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
         }
-
         window.addEventListener('resize', resizeCanvases);
         resizeCanvases();
 
-        /* Ambient Starfield Particles */
-        const stars = [];
-        for (let i = 0; i < 140; i++) {
-            stars.push({
-                x: Math.random() * bgCanvas.width,
-                y: Math.random() * bgCanvas.height,
-                radius: Math.random() * 1.6 + 0.5,
-                alpha: Math.random() * 0.8 + 0.2,
-                speed: Math.random() * 0.02 + 0.005
-            });
-        }
+        const stars = Array.from({ length: 120 }, () => ({
+            x: Math.random() * bgCanvas.width,
+            y: Math.random() * bgCanvas.height,
+            r: Math.random() * 1.5 + 0.4,
+            a: Math.random() * 0.8 + 0.2,
+            s: Math.random() * 0.02 + 0.005
+        }));
 
         function animateStars() {
             bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-            stars.forEach(star => {
-                star.alpha += star.speed;
-                if (star.alpha > 1 || star.alpha < 0.2) star.speed = -star.speed;
-
+            stars.forEach(st => {
+                st.a += st.s;
+                if (st.a > 1 || st.a < 0.2) st.s = -st.s;
                 bgCtx.beginPath();
-                bgCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                bgCtx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-                bgCtx.shadowBlur = 8;
-                bgCtx.shadowColor = '#e0d0ff';
+                bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(255,255,255,${st.a})`;
                 bgCtx.fill();
             });
             requestAnimationFrame(animateStars);
         }
 
-        /* Fireworks Finale Particle System */
         const particles = [];
-
-        function initiateFirework(x, y) {
-            const colors = ['#d4affa', '#a8a8ff', '#ffc4cb', '#ffffff', '#7b61ff'];
-            for (let i = 0; i < 45; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 6 + 1.5;
+        function burst(x, y) {
+            const colors = ['#d4affa', '#ffc4cb', '#ffffff', '#7b61ff'];
+            for (let i = 0; i < 40; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 5 + 1.5;
                 particles.push({
-                    x, y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    color: colors[Math.floor(Math.random() * colors.length)]
+                    x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                    alpha: 1, color: colors[Math.floor(Math.random() * colors.length)]
                 });
             }
         }
-
-        function renderFireworks() {
-            fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.alpha -= 0.015;
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                    continue;
-                }
+                p.alpha -= 0.016;
+                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
                 fwCtx.save();
                 fwCtx.globalAlpha = p.alpha;
                 fwCtx.fillStyle = p.color;
@@ -1182,143 +1203,44 @@
                 fwCtx.fill();
                 fwCtx.restore();
             }
-            requestAnimationFrame(renderFireworks);
+            requestAnimationFrame(animateFireworks);
         }
 
-        // Trigger burst on finale section scroll
-        const finaleSection = document.getElementById('finale');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    initiateFirework(window.innerWidth * 0.5, window.innerHeight * 0.4);
-                }
-            });
-        }, { threshold: 0.5 });
-        observer.observe(finaleSection);
-
-        /* Media Mapping Setup */
-        function populateScrapbook() {
-            const videoControls = CONFIG.mediaMap.videoCards.map((v, i) => ({
-                id: `v_${i}`,
-                type: 'video',
-                url: v.url,
-                caption: v.caption,
-                date: 'Video Clip'
-            }));
-            const photoControls = CONFIG.mediaMap.photoEntries.map((p, i) => ({
-                id: `p_${i}`,
-                type: 'photo',
-                url: p.url,
-                caption: p.caption || `Memory #${i+1}`,
-                date: p.date || 'Polaroid Archive'
-            }));
-            const allMemories = [...videoControls, ...photoControls];
-
-            const controlsContainer = document.getElementById('memory-controls');
-            controlsContainer.innerHTML = '';
-
-            allMemories.forEach((item, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'memory-picker-btn';
-                if (index === 0) btn.classList.add('active');
-                btn.innerHTML = `<h4>${item.caption}</h4><p>${item.date}</p>`;
-                btn.onclick = () => {
-                    document.querySelectorAll('.memory-picker-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    renderMemoryCard(item);
-                };
-                controlsContainer.appendChild(btn);
-            });
-
-            if (allMemories.length > 0) {
-                renderMemoryCard(allMemories[0]);
-            }
-        }
-
-        function renderMemoryCard(item) {
-            const viewer = document.getElementById('memory-viewer');
-            const captionEl = document.getElementById('memory-caption');
-            const dateEl = document.getElementById('memory-date');
-
-            if (item.type === 'video') {
-                viewer.innerHTML = `<video src="${item.url}" controls playsinline></video>`;
-            } else {
-                viewer.innerHTML = `<img src="${item.url}" alt="${item.caption}">`;
-            }
-
-            captionEl.textContent = item.caption;
-            dateEl.textContent = item.date;
-        }
-
-        /* Audio & Experience Trigger */
-        function toggleAudio() {
-            if (audio.paused) {
-                audio.play().then(() => {
-                    isPlaying = true;
-                    audioIconPlay.style.display = 'none';
-                    audioIconPause.style.display = 'block';
-                }).catch(e => console.error("Audio playback paused/blocked", e));
-            } else {
-                audio.pause();
-                isPlaying = false;
-                audioIconPlay.style.display = 'block';
-                audioIconPause.style.display = 'none';
-            }
-        }
-
-        audioToggleBtn.addEventListener('click', toggleAudio);
-
-        openEnvelopeBtn.addEventListener('click', () => {
-            toggleAudio();
-            document.getElementById('scrapbook').scrollIntoView({ behavior: 'smooth' });
-        });
-
-        /* Chapter Scroll Handler */
-        function scrollToSection(id) {
-            const target = document.getElementById(id);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        /* Theme Switcher */
-        themeToggleBtn.addEventListener('click', () => {
-            isDarkMode = !isDarkMode;
-            document.body.classList.toggle('mode-warm', !isDarkMode);
-        });
-
-        /* Lifecycle Startup */
+        // Loading & Startup
         window.addEventListener('DOMContentLoaded', () => {
-            populateScrapbook();
+            buildBook();
             animateStars();
-            renderFireworks();
+            animateFireworks();
 
-            // Smooth fake load completion
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += Math.floor(Math.random() * 20) + 10;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(interval);
-                    loadingLabel.textContent = "Welcome to Shreya's Universe";
+            const fill = document.getElementById('loading-fill');
+            const label = document.getElementById('loading-label');
+            const screen = document.getElementById('loading-screen');
+            let p = 0;
+            const timer = setInterval(() => {
+                p += 25;
+                if (p >= 100) {
+                    p = 100;
+                    clearInterval(timer);
+                    label.textContent = "Welcome to Shreya's Universe";
                     setTimeout(() => {
-                        loadingScreen.style.opacity = '0';
-                        loadingScreen.style.visibility = 'hidden';
-                    }, 400);
+                        screen.style.opacity = '0';
+                        screen.style.visibility = 'hidden';
+                    }, 300);
                 }
-                loadingFill.style.width = `${progress}%`;
-            }, 180);
+                fill.style.width = p + '%';
+            }, 120);
 
-            // Observer for section reveals
-            const sectionObserver = new IntersectionObserver((entries) => {
+            const observer = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
+                        if (entry.target.id === 'finale') {
+                            burst(window.innerWidth * 0.5, window.innerHeight * 0.4);
+                        }
                     }
                 });
             }, { threshold: 0.15 });
-
-            document.querySelectorAll('.section').forEach(s => sectionObserver.observe(s));
+            document.querySelectorAll('.section').forEach(s => observer.observe(s));
         });
     </script>
 </body>
