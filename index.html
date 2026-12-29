@@ -559,10 +559,10 @@
         </div>
         <div class="penguin-story glass-card">
             <blockquote class="penguin-quote">
-                &ldquo;Some people become special.<br>Some memories become permanent.<br>so i dont have a temporary section for you🐧.&rdquo;
+                &ldquo;Some people become special.<br>Some memories become permanent.<br>And some penguins become a whole different story.&rdquo;
             </blockquote>
             <p class="penguin-memory-box">
-                That day and wo walk awwww🤌🫠kya mast tha ekdum hi cutee saa so bahut mehnat ke bad yahi animation ban paya so yahi rakh diye you know thoda lallu hu mai😁😜
+                That night felt like stepping into an old Polaroid—quiet streets, freezing air, and sudden clarity. You weren't just someone I liked; you were the person who turned every ordinary route into somewhere I wanted to stay.
             </p>
         </div>
     </section>
@@ -593,7 +593,7 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
             </div>
             <div class="capsule-card glass-card">
                 <h4>02 / What I Adore (Everything)</h4>
-                <p>Your cuteness aur wo bachpana jab mai bar bar mana karu ki ice cream nhi khana aur aap : bas ek bar last☺️ bachha jaisaa aur aapka ye jabardast saath, aur bina kuch kahe bhi meri har chhoti-badi baat ko itni aasani se samajh lena.</p>
+                <p>Your cuteness aur wo bachpana jab mai bar bara mana karu ki ice cream nhi khana aur aap : bas ek bar last☺️ bachha jaisaa aur aapka ye jabardast saath, aur bina kuch kahe bhi meri har chhoti-badi baat ko itni aasani se samajh lena.</p>
             </div>
             <div class="capsule-card glass-card">
                 <h4>03 / Made Me Smile</h4>
@@ -610,7 +610,7 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
         <img src="https://file.garden/azQPR2cdzg2HcEAN/5F25D49D-32AD-45E4-9B2B-D6A9A267B9C9.png" alt="Shreya Finale Portrait" class="finale-hero-image">
         <div class="finale-greetings">
             <span class="finale-subtitle">Happy New Year, Shreya.</span>
-            <h2>A new year, more memories, more great moments.</h2>
+            <h2>A new year, more memories, more little moments.</h2>
             <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 520px; margin: 12px auto 32px;">I’m glad our paths crossed.</p>
         </div>
         <a href="#hero" class="btn-primary"><span>Start from the beginning</span><span>&uarr;</span></a>
@@ -797,10 +797,12 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
         document.getElementById('theme-toggle-btn').addEventListener('click', () => { document.body.classList.toggle('mode-warm'); });
         function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
 
+        // Background Canvas: Twinkling Drifting Stars + Shooting Stars + Minimal Floating Emojis (💕 🌸)
         const bgCanvas = document.getElementById('bg-canvas');
         const bgCtx = bgCanvas.getContext('2d');
         const fwCanvas = document.getElementById('fireworks-canvas');
         const fwCtx = fwCanvas.getContext('2d');
+
         function resizeCanvases() {
             bgCanvas.width = fwCanvas.width = window.innerWidth;
             bgCanvas.height = fwCanvas.height = window.innerHeight;
@@ -808,24 +810,126 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
         window.addEventListener('resize', resizeCanvases);
         resizeCanvases();
 
-        const stars = Array.from({ length: 120 }, () => ({
-            x: Math.random() * bgCanvas.width,
-            y: Math.random() * bgCanvas.height,
-            r: Math.random() * 1.5 + 0.4,
+        const stars = Array.from({ length: 130 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.6 + 0.4,
             a: Math.random() * 0.8 + 0.2,
-            s: Math.random() * 0.02 + 0.005
+            s: Math.random() * 0.018 + 0.005,
+            vy: Math.random() * 0.14 + 0.04,
+            vx: (Math.random() - 0.5) * 0.04
         }));
-        function animateStars() {
+
+        const emojiSet = ['💕', '🌸'];
+        const floatingEmojis = Array.from({ length: 12 }, (_, i) => ({
+            char: emojiSet[i % 2],
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: Math.random() * 8 + 14,
+            vy: -(Math.random() * 0.28 + 0.14),
+            swayAmp: Math.random() * 18 + 8,
+            swaySpeed: Math.random() * 0.008 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 0.4,
+            rotSpeed: (Math.random() - 0.5) * 0.006,
+            alpha: Math.random() * 0.24 + 0.16
+        }));
+
+        const shootingStars = [];
+        let shootingTimer = 0;
+
+        function spawnShootingStar() {
+            const startX = Math.random() * bgCanvas.width * 0.75;
+            const startY = Math.random() * bgCanvas.height * 0.4;
+            const speed = Math.random() * 6 + 7;
+            const angle = Math.PI / 5 + (Math.random() - 0.5) * 0.18;
+            shootingStars.push({
+                x: startX,
+                y: startY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                len: Math.random() * 70 + 70,
+                alpha: 1
+            });
+        }
+
+        function animateBackground() {
             bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            // 1. Twinkling & softly drifting stars
             stars.forEach(st => {
                 st.a += st.s;
-                if (st.a > 1 || st.a < 0.2) st.s = -st.s;
+                if (st.a > 1 || st.a < 0.18) st.s = -st.s;
+                st.y += st.vy;
+                st.x += st.vx;
+                if (st.y > bgCanvas.height + 4) { st.y = -4; st.x = Math.random() * bgCanvas.width; }
+                if (st.x < -4) st.x = bgCanvas.width + 4;
+                if (st.x > bgCanvas.width + 4) st.x = -4;
+
                 bgCtx.beginPath();
                 bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
                 bgCtx.fillStyle = `rgba(255,255,255,${st.a})`;
                 bgCtx.fill();
             });
-            requestAnimationFrame(animateStars);
+
+            // 2. Shooting stars
+            shootingTimer++;
+            if (shootingTimer > 210 && Math.random() < 0.025) {
+                spawnShootingStar();
+                shootingTimer = 0;
+            }
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const ss = shootingStars[i];
+                const tailX = ss.x - (ss.vx / Math.hypot(ss.vx, ss.vy)) * ss.len;
+                const tailY = ss.y - (ss.vy / Math.hypot(ss.vx, ss.vy)) * ss.len;
+
+                const grad = bgCtx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${ss.alpha})`);
+                grad.addColorStop(0.3, `rgba(212, 175, 250, ${ss.alpha * 0.65})`);
+                grad.addColorStop(1, 'rgba(212, 175, 250, 0)');
+
+                bgCtx.save();
+                bgCtx.strokeStyle = grad;
+                bgCtx.lineWidth = 1.8;
+                bgCtx.lineCap = 'round';
+                bgCtx.beginPath();
+                bgCtx.moveTo(ss.x, ss.y);
+                bgCtx.lineTo(tailX, tailY);
+                bgCtx.stroke();
+                bgCtx.restore();
+
+                ss.x += ss.vx;
+                ss.y += ss.vy;
+                ss.alpha -= 0.015;
+                if (ss.alpha <= 0 || ss.x > bgCanvas.width + 120 || ss.y > bgCanvas.height + 120) {
+                    shootingStars.splice(i, 1);
+                }
+            }
+
+            // 3. Minimal animated 💕 and 🌸 in background
+            floatingEmojis.forEach(em => {
+                em.y += em.vy;
+                em.phase += em.swaySpeed;
+                em.rot += em.rotSpeed;
+                const drawX = em.x + Math.sin(em.phase) * em.swayAmp;
+
+                if (em.y < -30) {
+                    em.y = bgCanvas.height + 30;
+                    em.x = Math.random() * bgCanvas.width;
+                }
+
+                bgCtx.save();
+                bgCtx.globalAlpha = em.alpha + Math.sin(em.phase * 1.4) * 0.06;
+                bgCtx.translate(drawX, em.y);
+                bgCtx.rotate(em.rot);
+                bgCtx.font = `${em.size}px sans-serif`;
+                bgCtx.textAlign = 'center';
+                bgCtx.textBaseline = 'middle';
+                bgCtx.fillText(em.char, 0, 0);
+                bgCtx.restore();
+            });
+
+            requestAnimationFrame(animateBackground);
         }
 
         const particles = [];
@@ -858,7 +962,7 @@ So finally ek aur naya saal aur bahut sari memories jo hum sath me banayenge aur
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            buildBook(); animateStars(); animateFireworks();
+            buildBook(); animateBackground(); animateFireworks();
             const fill = document.getElementById('loading-fill');
             const label = document.getElementById('loading-label');
             const screen = document.getElementById('loading-screen');
